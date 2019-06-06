@@ -5,8 +5,6 @@ The Cloud Component main function is to coordinate training between the Library 
 
 ## Architecture
 
-#### HIGH LEVEL
-
 ![enter image description here](https://dagora-public-images.s3.amazonaws.com/CloudComponent-High+Level+%281%29.png)
 
 - The Dashboard UI queries the Cloud Node to know its status (busy or idle). This is done with an HTTP request to one of the Cloud Node's endpoints.
@@ -15,12 +13,10 @@ The Cloud Component main function is to coordinate training between the Library 
 
 - The Libraries use their API Key to discover and authenticate with their corresponding Cloud Node through Websokets. They communicate constantly through Websockets and HTTP over the course of a DML Session (e.g., the Cloud Node may notify (WS) the Libraries that a new round should start, the Libraries may download (HTTP) the new model from the Cloud Node, and then send the new weights (WS) to the Cloud Node once it's done training).
 
-#### LOW LEVEL
-
-*Coming Soon.*
-
 ## Cloud Node
 Cloud Nodes are built using Python 3.6, Autobahn, and Flask. They are deployed upon the creation of a Repo through the Dashboard Component and mass updated on every new commit to the [dml-cloud-node repository in GitHub](https://github.com/DataAgora/cloud-node).
+
+*Diagram coming soon.*
 
 #### ENDPOINTS
 *See Cloud Node's Documentation.*
