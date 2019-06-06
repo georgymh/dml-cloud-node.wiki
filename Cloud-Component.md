@@ -5,9 +5,9 @@ The Cloud Component main function is to coordinate training between the Library 
 
 ## Architecture
 
-![enter image description here](https://dagora-public-images.s3.amazonaws.com/CloudComponent-High+Level+%281%29.png)
+![Architecture](https://dagora-public-images.s3.amazonaws.com/CloudComponent-High+Level+(2).png)
 
-- The Dashboard UI queries the Cloud Node to know its status (busy or idle). This is done with an HTTP request to one of the Cloud Node's endpoints.
+- The Dashboard API queries the Cloud Node to know its status (busy or idle). This is done with an HTTP request to one of the Cloud Node's endpoints.
 
 - Explora submits DML Jobs to the Cloud Node, which it uses to create a new DML Session and executes it with the Libraries that are connected to it at the time. This is a Websocket message but could be changed into an HTTP message.
 
