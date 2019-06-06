@@ -35,7 +35,7 @@ Cloud Nodes are mass and self updated through AWS CodePipeline.
 
 On the creation of a Repo and its corresponding Cloud Node, the *cloud-node-deploy* CodePipeline deployment trigger gets updated to upgrade the just created Cloud Node on every push to the master branch of the [cloud-node GitHub repo](https://github.com/DataAgora/cloud-node).
 
-To guarantee that new Cloud Nodes that are yet to be created have the latest version of the source code, this pipeline also uploads a zip file of the dml-cloud-node source code to S3 (to `s3://cloud-node-deployment/cloud-node/cloudnode_build.zip`), which gets pushed to AWS Elastic Beanstalk on the creation of a Cloud Node (see section above for more details).
+To guarantee that new Cloud Nodes that are yet to be created have the latest version of the source code, this pipeline also uploads a zip file of the *cloud-node* source code to S3 (to `s3://cloud-node-deployment/cloud-node/cloudnode_build.zip`), which gets pushed to AWS Elastic Beanstalk on the creation of a Cloud Node (see section above for more details).
 
 ##### SECURITY
 
