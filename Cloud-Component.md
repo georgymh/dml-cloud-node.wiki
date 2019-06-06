@@ -26,7 +26,7 @@ Cloud Nodes are built using Python 3.6, Autobahn, and Flask. They are deployed u
 *See Cloud Node's Documentation.*
 
 ##### HOSTING
-Each Cloud Node is deployed programmatically by the [Dashboard API](https://github.com/DataAgora/dashboard-api), through AWS Elastic Beanstalk, in the *us-west-1* region, under the *cloud-node* application, and into a new environment titled by the Repo ID that was just created. The URL to a Cloud Node then becomes `<repo_id>.au4c4pd2ch.us-west-1.elasticbeanstalk.com`.
+Each Cloud Node is deployed programmatically by the [Dashboard API](https://github.com/DataAgora/dashboard-api/wiki), through AWS Elastic Beanstalk, in the *us-west-1* region, under the *cloud-node* application, and into a new environment titled by the Repo ID that was just created. The URL to a Cloud Node then becomes `<repo_id>.au4c4pd2ch.us-west-1.elasticbeanstalk.com`.
 
 To guarantee that the latest version of the Cloud Node is automatically deployed during the creation of a Repo, the [Dashboard API](https://github.com/DataAgora/dashboard-api/wiki) pulls the Cloud Node source from S3 (from `s3://cloud-node-deployment/cloud-node/cloudnode_build.zip`), which gets automatically updated on every change in the [cloud-node GitHub repo](https://github.com/DataAgora/cloud-node) (see below for more details).
 
