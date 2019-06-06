@@ -1,7 +1,4 @@
-
-# Cloud Component
-
-### Cloud Component
+### Overview
 The Cloud Component is the component in charge of creating, coordinating, and terminating DML Sessions. It consists of a pool of Cloud Nodes, each having a one-to-one relationship with a Repo.
 
 The Cloud Component main function is to coordinate training between the Library Nodes and aggregate the weights received from them. When busy working, each Cloud Node holds state related to the DML Session in progress.
