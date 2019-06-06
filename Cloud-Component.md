@@ -26,16 +26,16 @@ Cloud Nodes are built using Python 3.6, Autobahn, and Flask. They are deployed u
 *See Cloud Node's Documentation.*
 
 ##### HOSTING
-Each Cloud Node is deployed programmatically by the [Dashboard API](https://github.com/DataAgora/dashboard-api), through [AWS Elastic Beanstalk](https://aws.amazon.com/elasticbeanstalk/), in the *us-west-1* region, under the *cloud-node* application, and into a new environment titled by the Repo ID that was just created. The URL to a Cloud Node then becomes `<repo_id>.au4c4pd2ch.us-west-1.elasticbeanstalk.com`.
+Each Cloud Node is deployed programmatically by the [Dashboard API](https://github.com/DataAgora/dashboard-api), through AWS Elastic Beanstalk, in the *us-west-1* region, under the *cloud-node* application, and into a new environment titled by the Repo ID that was just created. The URL to a Cloud Node then becomes `<repo_id>.au4c4pd2ch.us-west-1.elasticbeanstalk.com`.
 
 To guarantee that the latest version of the Cloud Node is automatically deployed during the creation of a Repo, the [Dashboard API](https://github.com/DataAgora/dashboard-api/wiki) pulls the Cloud Node source from S3 (from `s3://cloud-node-deployment/cloud-node/cloudnode_build.zip`), which gets automatically updated on every change in the [cloud-node GitHub repo](https://github.com/DataAgora/cloud-node) (see below for more details).
 
 ##### CONTINUOUS INTEGRATION / CONTINUOUS DEPLOYMENT (CI/CD)
-Cloud Nodes are mass and self updated through [AWS CodePipeline](https://aws.amazon.com/codepipeline/).
+Cloud Nodes are mass and self updated through AWS CodePipeline.
 
 On the creation of a Repo and its corresponding Cloud Node, the *cloud-node-deploy* CodePipeline deployment trigger gets updated to upgrade the just created Cloud Node on every push to the master branch of the [cloud-node GitHub repo](https://github.com/DataAgora/cloud-node).
 
-To guarantee that new Cloud Nodes that are yet to be created have the latest version of the source code, this pipeline also uploads a zip file of the dml-cloud-node source code to S3 (to `s3://cloud-node-deployment/cloud-node/cloudnode_build.zip`), which gets pushed to [AWS Elastic Beanstalk](https://aws.amazon.com/elasticbeanstalk/) on the creation of a Cloud Node (see section above for more details).
+To guarantee that new Cloud Nodes that are yet to be created have the latest version of the source code, this pipeline also uploads a zip file of the dml-cloud-node source code to S3 (to `s3://cloud-node-deployment/cloud-node/cloudnode_build.zip`), which gets pushed to AWS Elastic Beanstalk on the creation of a Cloud Node (see section above for more details).
 
 ##### SECURITY
 
